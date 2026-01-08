@@ -9,36 +9,25 @@
     margin: 0;
     height: 100vh;
     background: linear-gradient(135deg, #ff9a9e, #fad0c4);
-    display: flex;
-    justify-content: center;
-    align-items: center;
     font-family: Arial, sans-serif;
-  }
-
-  .box {
-    background: #fff;
-    padding: 30px;
-    border-radius: 20px;
     text-align: center;
-    width: 300px;
-    box-shadow: 0 15px 30px rgba(0,0,0,.2);
   }
 
   h1 {
-    color: #e63946;
+    margin-top: 80px;
+    color: #b5179e;
   }
 
   button {
-    padding: 12px 25px;
-    font-size: 16px;
+    padding: 15px 30px;
+    font-size: 18px;
+    border-radius: 30px;
     border: none;
-    border-radius: 25px;
     cursor: pointer;
-    margin: 15px;
+    margin: 20px;
   }
 
   #yes {
-    background: #38bison00;
     background: #38b000;
     color: white;
   }
@@ -46,40 +35,53 @@
   #no {
     background: #d62828;
     color: white;
-    position: fixed;
+    position: absolute;
+    pointer-events: none; /* 🚫 impossível clicar */
   }
 </style>
 </head>
 
 <body>
 
-<div class="box">
-  <h1>Quer sair comigo? 💕</h1>
-  <p>Prometo risadas e um momento especial 😘</p>
+<h1>Quer sair comigo? 💕</h1>
+<p>Prometo comida boa, risadas e você reclamando pouco 😘</p>
 
-  <button id="yes">Sim 😍</button>
-  <button id="no">Não 😒</button>
-</div>
+<button id="yes">Sim 😍</button>
+<button id="no">Não 😒</button>
 
 <script>
-  const noBtn = document.getElementById("no");
   const yesBtn = document.getElementById("yes");
+  const noBtn = document.getElementById("no");
 
-  function moveButton() {
-    const maxX = window.innerWidth - noBtn.offsetWidth;
-    const maxY = window.innerHeight - noBtn.offsetHeight;
-
-    const x = Math.random() * maxX;
-    const y = Math.random() * maxY;
-
+  // Faz o "Não" fugir pra sempre
+  function moveNo() {
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 60);
     noBtn.style.left = x + "px";
     noBtn.style.top = y + "px";
   }
 
-  // PC
-  noBtn.addEventListener("mouseover", moveButton);
+  moveNo();
+  setInterval(moveNo, 600);
 
-  // Celular
-  noBtn.addEventListener("touchstart", moveButton);
+  // 👉 AQUI está o que faltava
+  yesBtn.addEventListener("click", () => {
+    document.body.innerHTML = `
+      <div style="
+        height:100vh;
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+        font-family:Arial;
+        text-align:center;
+      ">
+        <h1 style="color:#b5179e;">Sabia que você ia dizer SIM 😍</h1>
+        <p style="font-size:20px;">Agora se arruma, porque nosso encontro tá marcado 💕</p>
+      </div>
+    `;
+  });
+</script>
 
-  yesBtn.ad
+</body>
